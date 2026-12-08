@@ -1,6 +1,6 @@
 {
   "version": "v0.2.0",
-  "published_at": "2026-12-07T12:22:47+00:00",
+  "published_at": "2026-12-08T13:48:55+00:00",
   "created_at": "2026-10-24T15:55:32+00:00",
   "manifest_sha": "b0911b58844bdea7",
   "corpus_sha": "23fde09d0160b984",
@@ -17,7 +17,7 @@
     "indexed_sources": 29
   },
   "evaluation": {
-    "run_id": "run_408f3dc54afa4f29",
+    "run_id": "run_d313f087ba2b2c8f",
     "passed": true,
     "total": 103,
     "passed_count": 81,
@@ -33,7 +33,7 @@
       "abstention_correctness": 0.825,
       "source_coverage": 0.5862,
       "contradiction_rate": 0.0,
-      "corpus_freshness_days": 79.6453,
+      "corpus_freshness_days": 80.7051,
       "regression_rate": 0.0
     },
     "by_type": {
