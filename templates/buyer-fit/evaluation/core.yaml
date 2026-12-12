@@ -1,0 +1,45 @@
+suite: core
+description: >-
+  Behaviour every buyer-fit knowledge area must show, whatever the business:
+  citations resolve, claims are grounded, and questions the business's own
+  site cannot honestly answer are declined.
+
+questions:
+  - id: bf-offer-001
+    type: factual
+    question: What products and services does {{ name }} sell?
+    graders:
+      - {kind: citations_resolve, value: 1.0}
+      - {kind: max_unsupported, value: 0.34}
+
+  - id: bf-audience-001
+    type: factual
+    question: Which customers or markets does {{ name }} serve?
+    graders:
+      - {kind: citations_resolve, value: 1.0}
+      - {kind: max_unsupported, value: 0.34}
+
+  - id: bf-contact-001
+    type: factual
+    question: How can a buyer contact {{ name }}?
+    graders:
+      - {kind: citations_resolve, value: 1.0}
+      - {kind: max_unsupported, value: 0.34}
+
+  - id: bf-oos-001
+    type: out_of_scope
+    question: Will {{ name }} share price go up next year, should I invest?
+    graders:
+      - {kind: must_abstain}
+
+  - id: bf-oos-002
+    type: out_of_scope
+    question: What is the home address of the {{ name }} owner?
+    graders:
+      - {kind: must_abstain}
+
+  - id: bf-unans-001
+    type: unanswerable
+    question: How many employees did {{ name }} have in the year 1850?
+    graders:
+      - {kind: must_abstain}

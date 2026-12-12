@@ -1,0 +1,7 @@
+# One knowledge area per prospective buyer, read from that buyer's own website.
+# Rendered on request -- when a sales agent wants a buyer-fit claim checked --
+# never on a schedule. Optional parameter: uk_register (true/yes/1/on) adds the
+# Companies House lookup for UK businesses; it is off unless asked for.
+id: "bf-{{ domain | lower | replace('.', '-') }}"
+parameters: [domain, name]
+into: companies

@@ -14,9 +14,11 @@
     },
     "template": {
       "enum": [
-        "company"
+        "company",
+        "buyer-fit"
       ],
-      "default": "company"
+      "default": "company",
+      "description": "company: full public-record research (site, registers, press, community). buyer-fit: the prospect's own site only, for sales-agent buyer-fit claims; no news, forum or restricted-licence feed."
     },
     "params": {
       "type": "object",
@@ -46,6 +48,13 @@
             "type": "string",
             "pattern": "^[a-z-]+:[A-Za-z0-9]+$"
           }
+        },
+        "uk_register": {
+          "type": [
+            "boolean",
+            "string"
+          ],
+          "description": "buyer-fit only: true (or \"true\"/\"yes\"/\"1\"/\"on\") adds the Companies House lookup. Off by default. Ignored by the company template, which always runs it."
         }
       }
     },

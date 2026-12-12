@@ -12,7 +12,8 @@ foundry/client.ts        call the foundry over HTTP (a job) or as a CLI
 foundry/adapter.ts       Requstory map -> claims; result -> what each viewer may see
 foundry/adapter.test.ts  the visibility rule, tested
 schema/*.v1.json         JSON Schemas for request and result (source of truth)
-examples/                a request and a public-view result
+examples/                a company request and a public-view result;
+                         buyer-fit.request.json / buyer-fit.result.json (a real run)
 docker-compose.foundry.yml  run the service next to Requstory's workers
 ```
 
@@ -54,6 +55,100 @@ Verdicts, strongest first:
 * `not_found`: nothing collected supports it. It can be the foundry's blind spot (a page
   it did not read, or content built in the browser that was not supplied in `pages`), so
   don't show `not_found` to a company as "Requstory was wrong".
+
+## Buyer fit: checking the sales agent's claims about a prospect
+
+The V1 sales agent drafts claims about a prospective *buyer* ("serves Mexican
+street food", "caters for group bookings"). Send them with
+`"template": "buyer-fit"` and each comes back with a verdict and the verbatim
+sentence that supports it, from the page it was read on.
+
+It uses only the prospect's **own website**: the `site` collector, at most 12
+pages, commercial pages first (products, services, menu, catalogue, customers,
+about, contact, wholesale, trade), menus and footers kept. There is **no news,
+forum, review or restricted-licence feed** in this path: no Bing News RSS
+(personal, non-commercial use only), no Hacker News, Reddit or review sites. A
+test fails if one is added (`tests/test_buyer_fit_template.py`). So every
+evidence item is `public`, and nothing in the result needs `viewOf` to hide it.
+
+Request:
+
+```json
+{
+  "contract": "foundry.research/v1",
+  "template": "buyer-fit",
+  "params": {"domain": "wahaca.co.uk", "name": "Wahaca", "uk_register": true},
+  "claims": [
+    {"id": "offer:1", "text": "Wahaca serves Mexican street food", "section": "Offer"},
+    {"id": "contact:1", "text": "Wahaca publishes a contact page", "section": "Contact"}
+  ]
+}
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `params.domain` | yes | the prospect's website, bare domain |
+| `params.name` | yes | the trading name the sales agent is checking claims about; a supporting sentence must name it |
+| `params.uk_register` | no, default off | `true` (or `"true"`, `"yes"`, `"1"`, `"on"`) adds the Companies House lookup (Open Government Licence) for UK businesses |
+| `params.confirmed` / `rejected` | no | `"uk-register:<number>"` once someone has said which register entry is the prospect |
+| `claims[]` | yes | `{id, text}` plus anything else you want echoed back (`section`, `origin`) |
+| `pages[]` | no | pages you have already rendered, as for `company` |
+
+Response, per claim (`result.claims[]`, in request order, ids echoed):
+
+```json
+{
+  "id": "offer:1",
+  "section": "Offer",
+  "text": "Wahaca serves Mexican street food",
+  "verdict": "self_reported",
+  "note": "",
+  "support": [
+    {"source_type": "self_published",
+     "uri": "https://www.wahaca.co.uk/about-us/",
+     "quote": "In 2007, we opened the first Wahaca in Covent Garden, serving fresh, modern Mexican street food to a whole new crowd.",
+     "support": 1.0, "visibility": "public", "...": "..."}
+  ]
+}
+```
+
+* `verdict` is one of the four above. With site-only sources a claim is at most
+  `self_reported`: the prospect says it about itself, which for buyer fit is
+  what you want to know. `corroborated` needs the register, and only for what a
+  register can say (legal name, status).
+* `support[].quote` is the verbatim sentence from the page; `support[].uri` is
+  the page. Show both; never paraphrase the quote.
+* `not_found` means not in the pages read (listed in `result.site.page_uris`).
+  It is not proof the claim is false; with a 12-page cap it is often a page not
+  reached. Treat it as "unverified", not "wrong".
+* `result.answers[]` carries the three research questions, `offer`, `audience`
+  and `contact`, each with its status. An `insufficient_evidence` answer is the
+  system declining rather than guessing.
+* `result.identity["uk-register"]` appears only with `uk_register`. A name
+  match the prospect's own site does not confirm stays `pending_confirmation`
+  and out of the evidence until someone confirms it (via `params.confirmed`).
+
+`examples/buyer-fit.request.json` and `examples/buyer-fit.result.json` are a real,
+unedited run against a UK restaurant group's public site (16 s, 13 pages):
+three claims `self_reported` with quotes, three `not_found`, including one
+deliberately false claim, and the register match held for confirmation.
+
+What the sample also shows, honestly:
+
+* "publishes a contact page" came back `not_found` although `/contact-us/` was
+  read: corroboration needs one sentence that names the business *and* states the
+  claim, and a contact page rarely says "Wahaca publishes a contact page". Phrase
+  contact claims as what the page states, or read `result.site` (emails, phones,
+  `page_uris`) instead.
+* The `offer` and `audience` research questions were declined for a restaurant:
+  their wording (products, services, trade buyers) did not match a menu site's
+  vocabulary. The per-claim verdicts are the dependable output; the questions are
+  context.
+* On a site whose catalogue is a flip-book on a subdomain, the 12-page budget can
+  be spent on pages that yield almost no text (a trial run on a foodservice
+  wholesaler lost 9 of 12 that way; they are listed in `sources.skipped`). The
+  crawler has no exclude option and the template cannot add one; supply rendered
+  pages, or raise it as a code change.
 
 ## The one rule that must hold
 

@@ -1,0 +1,13 @@
+{
+  "contract": "foundry.research/v1",
+  "template": "buyer-fit",
+  "params": {"domain": "wahaca.co.uk", "name": "Wahaca", "uk_register": true},
+  "claims": [
+    {"id": "offer:1", "text": "Wahaca serves Mexican street food", "section": "Offer", "origin": "sales agent"},
+    {"id": "offer:2", "text": "Wahaca offers delivery and takeaway", "section": "Offer", "origin": "sales agent"},
+    {"id": "offer:3", "text": "Wahaca runs restaurants across the UK", "section": "Offer", "origin": "sales agent"},
+    {"id": "audience:1", "text": "Wahaca caters for private dining and group bookings", "section": "Audience", "origin": "sales agent"},
+    {"id": "contact:1", "text": "Wahaca publishes a contact page", "section": "Contact", "origin": "sales agent"},
+    {"id": "offer:4", "text": "Wahaca sells wholesale catering equipment", "section": "Offer", "origin": "sales agent (deliberately wrong, to show not_found)"}
+  ]
+}
