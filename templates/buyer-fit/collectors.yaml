@@ -1,0 +1,65 @@
+# Where a prospective buyer's sources come from. Placeholders: {domain}, {name},
+# and {name_q} / {domain_q} for their URL-quoted forms.
+#
+# Site only, by design. A buyer-fit check asks what a business says it sells,
+# to whom, and how to reach it: its own website is the source that can answer
+# that, and the one whose terms allow commercial use for verification. There is
+# deliberately no news feed, no forum or community source and no review site
+# here, and none may be added to this template: they are either licensed for
+# non-commercial use only (Bing News RSS) or are third-party voices that the
+# buyer has not agreed to be judged on. tests/test_buyer_fit_template.py
+# enforces it.
+collectors:
+  - id: site
+    kind: site
+    tier: self_published
+    source_type: self_published
+    authority: 3
+    licence: "Publisher's own site; quoted for verification only"
+    domain: "{domain}"
+    start: "https://{domain}/"
+    max_pages: 12
+    # Commercial pages first: what is sold, to whom, and how to buy.
+    prefer: [products, services, menu, catalogue, catalog, customers, about, contact,
+             wholesale, trade]
+    probes: [/robots.txt, /sitemap.xml]
+    # On a business's own site the menu and footer are evidence, not boilerplate:
+    # product ranges live in navigation, the legal name and contact in the footer.
+    keep_tags: [nav, footer]
+{% if uk_register is defined and (uk_register | string | lower) in ['true', 'yes', '1', 'on'] %}
+  # Opt-in (request param uk_register: true): the UK company register, Open
+  # Government Licence. Off by default; most buyer-fit checks do not need it.
+  - id: uk-register
+    kind: register
+    tier: official_record
+    source_type: official_record
+    authority: 5
+    publisher: Companies House (UK)
+    licence: "Open Government Licence v3.0"
+    format: html
+    search: "https://find-and-update.company-information.service.gov.uk/search/companies?q={name_q}"
+    candidates:
+      pattern: 'href="/company/(?P<key>[A-Z0-9]{8})"[^>]*>(?P<name>[^<]+)</a>'
+    legal_form_words: [ltd, limited, plc, llp, the, uk, holdings, holding, group]
+    legal_form_expansions: {ltd: limited}
+    detail:
+      - label: "Company overview"
+        url: "https://find-and-update.company-information.service.gov.uk/company/{key}"
+        fields:
+          - {label: "Legal name", pattern: '\n# ([^\n]+)'}
+          - {label: "Company number", pattern: 'Company number\s+([A-Z0-9]{8})'}
+          - {label: "Registered office address", pattern: 'Registered office address\s+(.+?)\s+Company status'}
+          - {label: "Company status", pattern: 'Company status\s+(.+?)\s+Company type'}
+          - {label: "Company type", pattern: 'Company type\s+(.+?)\s+(?:Incorporated on|Dissolved on)'}
+          - {label: "Incorporated on", pattern: 'Incorporated on\s+(\d{1,2} \w+ \d{4})'}
+          - {label: "Dissolved on", pattern: 'Dissolved on\s+(\d{1,2} \w+ \d{4})'}
+          - {label: "Nature of business (SIC)", pattern: 'Nature of business \(SIC\)\s+(.+?)(?:\n\n|$)'}
+{% endif %}
+
+# Legal names the business's own pages declare, searched in the register (when
+# it is switched on) alongside the trading name. Only sentences with a
+# registration cue count.
+site_declared_names:
+  cue: "registered|incorporated|company (number|no)|registration|trading as|operated by|©|copyright|\\(c\\) 20"
+  pattern: "(?P<name>(?:[A-Z][A-Za-z0-9&'.-]*\\s){0,4}[A-Z][A-Za-z0-9&'.-]*,?\\s(?:Ltd|Limited|LIMITED|LTD|Inc|Inc\\.|Corporation|Corp\\.?|LLC|PLC|plc|GmbH|B\\.V\\.|SAS|S\\.A\\.))\\b"
+  max: 4

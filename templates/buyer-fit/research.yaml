@@ -1,0 +1,13 @@
+# The buyer-fit questions every prospective buyer is asked. Claims to check
+# arrive from the caller (foundry.research/v1 `claims`); these questions give
+# the caller the context around them. `check` links a question to the sales
+# agent's claim it can confirm or overturn; `tiers` are the kinds of source that
+# would settle it. Only the buyer's own site is collected, so every answer is
+# the buyer speaking about itself.
+questions:
+  - {id: offer,    check: "what it sells",          tiers: [self_published],
+     question: "What products and services does {{ name }} sell or offer?"}
+  - {id: audience, check: "who it sells to",        tiers: [self_published],
+     question: "Which kinds of customers, trade buyers or markets does {{ name }} serve?"}
+  - {id: contact,  check: "how to reach it",        tiers: [self_published],
+     question: "What email address, telephone number or contact page does {{ name }} publish?"}

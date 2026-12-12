@@ -1,0 +1,263 @@
+{
+ "_note": "A real buyer-fit run (Wahaca, a UK restaurant group), unedited. Site only, with the opt-in UK register; every evidence item is public.",
+ "contract": "foundry.research/v1",
+ "knowledge_area": "bf-wahaca-co-uk",
+ "params": {
+  "domain": "wahaca.co.uk",
+  "name": "Wahaca",
+  "uk_register": true
+ },
+ "started_at": "2026-12-12T18:25:32+00:00",
+ "finished_at": "2026-12-12T18:25:48+00:00",
+ "seconds": {
+  "collect": 15.3,
+  "build": 0.2,
+  "answer": 0.0,
+  "verify": 0.0
+ },
+ "identity": {
+  "uk-register": {
+   "register": "Companies House (UK)",
+   "queries": [
+    {
+     "name": "Wahaca",
+     "why": "trading name",
+     "query": "https://find-and-update.company-information.service.gov.uk/search/companies?q=Wahaca",
+     "candidates_seen": [
+      {
+       "key": "10356692",
+       "name": "WAHACA LIMITED",
+       "match": true
+      },
+      {
+       "key": "07696345",
+       "name": "WAHACA GROCERY LIMITED",
+       "match": false
+      },
+      {
+       "key": "06012325",
+       "name": "WAHACA RESTAURANTS LIMITED",
+       "match": false
+      },
+      {
+       "key": "14379979",
+       "name": "WAHA CAPITAL LTD",
+       "match": false
+      },
+      {
+       "key": "OC413379",
+       "name": "WAHA CAPITAL INTERNATIONAL LLP",
+       "match": false
+      }
+     ]
+    }
+   ],
+   "status": "pending_confirmation",
+   "entities": [
+    {
+     "key": "10356692",
+     "name": "WAHACA LIMITED",
+     "via": "trading name",
+     "corroborated": false
+    }
+   ],
+   "reason": "name matched, but nothing on the subject's own site confirms it; held out of the corpus until the subject confirms it"
+  }
+ },
+ "registers": [],
+ "site": {
+  "domain": "wahaca.co.uk",
+  "redirected_from": null,
+  "pages_read": 12,
+  "pages_crawled": 12,
+  "pages_supplied": 0,
+  "page_uris": [
+   "https://www.wahaca.co.uk/",
+   "https://www.wahaca.co.uk/mexican-menu-full/",
+   "https://www.wahaca.co.uk/about-us/",
+   "https://www.wahaca.co.uk/contact-us/",
+   "https://www.wahaca.co.uk/christmas/",
+   "https://www.wahaca.co.uk/locations/",
+   "https://www.wahaca.co.uk/",
+   "https://www.wahaca.co.uk/booking/",
+   "https://www.wahaca.co.uk/groups-parties/",
+   "https://www.wahaca.co.uk/casa-wahaca/",
+   "https://www.wahaca.co.uk/students/",
+   "https://www.wahaca.co.uk/shop/"
+  ],
+  "emails": [],
+  "phones": [],
+  "probes": {
+   "/robots.txt": {
+    "present": true,
+    "detail": "5 lines",
+    "uri": "https://www.wahaca.co.uk/robots.txt"
+   },
+   "/sitemap.xml": {
+    "present": true,
+    "detail": "20 lines",
+    "uri": "https://www.wahaca.co.uk/sitemap_index.xml"
+   }
+  },
+  "declared_names": []
+ },
+ "claims": [
+  {
+   "id": "offer:1",
+   "section": "Offer",
+   "origin": "sales agent",
+   "text": "Wahaca serves Mexican street food",
+   "verdict": "self_reported",
+   "note": "",
+   "support": [
+    {
+     "source_id": "site-03",
+     "source_type": "self_published",
+     "title": "The Wahaca Story | About Wahaca",
+     "uri": "https://www.wahaca.co.uk/about-us/",
+     "support": 1.0,
+     "quote": "In 2007, we opened the first Wahaca in Covent Garden, serving fresh, modern Mexican street food to a whole new crowd.",
+     "unconfirmed_identity": false,
+     "visibility": "public"
+    }
+   ]
+  },
+  {
+   "id": "offer:2",
+   "section": "Offer",
+   "origin": "sales agent",
+   "text": "Wahaca offers delivery and takeaway",
+   "verdict": "not_found",
+   "note": "",
+   "support": []
+  },
+  {
+   "id": "offer:3",
+   "section": "Offer",
+   "origin": "sales agent",
+   "text": "Wahaca runs restaurants across the UK",
+   "verdict": "self_reported",
+   "note": "",
+   "support": [
+    {
+     "source_id": "site-11",
+     "source_type": "self_published",
+     "title": "Wahaca Students | Wahaca",
+     "uri": "https://www.wahaca.co.uk/students/",
+     "support": 1.0,
+     "quote": "Wahaca Wednesday runs at all our restaurants across the 14 sites, in London, Cardiff, Brighton and Edinburgh.",
+     "unconfirmed_identity": false,
+     "visibility": "public"
+    },
+    {
+     "source_id": "site-07",
+     "source_type": "self_published",
+     "title": "Wahaca | Tacos, Margaritas, Sunshine",
+     "uri": "https://www.wahaca.co.uk/",
+     "support": 0.75,
+     "quote": "Born in a basement bar in Covent Garden in 2007, Wahaca has grown into 13 restaurants across London, Brighton, Edinburgh and Cardiff.",
+     "unconfirmed_identity": false,
+     "visibility": "public"
+    },
+    {
+     "source_id": "site-03",
+     "source_type": "self_published",
+     "title": "The Wahaca Story | About Wahaca",
+     "uri": "https://www.wahaca.co.uk/about-us/",
+     "support": 0.75,
+     "quote": "Today, we’ve grown up a little, evolving the experience and menu with fresh inspiration, and our original spark lives on across 14 lively restaurants - still chef-led, still full of flavour, and still true to our roots.",
+     "unconfirmed_identity": false,
+     "visibility": "public"
+    }
+   ]
+  },
+  {
+   "id": "audience:1",
+   "section": "Audience",
+   "origin": "sales agent",
+   "text": "Wahaca caters for private dining and group bookings",
+   "verdict": "self_reported",
+   "note": "",
+   "support": [
+    {
+     "source_id": "site-02",
+     "source_type": "self_published",
+     "title": "Our Menu | Fresh Mexican Food | Wahaca",
+     "uri": "https://www.wahaca.co.uk/mexican-menu-full/",
+     "support": 0.667,
+     "quote": "From large group lunches and private dining, to the takeover of a whole restaurant for a Mexican fiesta.",
+     "unconfirmed_identity": false,
+     "visibility": "public"
+    }
+   ]
+  },
+  {
+   "id": "contact:1",
+   "section": "Contact",
+   "origin": "sales agent",
+   "text": "Wahaca publishes a contact page",
+   "verdict": "not_found",
+   "note": "",
+   "support": []
+  },
+  {
+   "id": "offer:4",
+   "section": "Offer",
+   "origin": "sales agent (deliberately wrong, to show not_found)",
+   "text": "Wahaca sells wholesale catering equipment",
+   "verdict": "not_found",
+   "note": "",
+   "support": []
+  }
+ ],
+ "answers": [
+  {
+   "id": "offer",
+   "question": "What products and services does Wahaca sell or offer?",
+   "status": "insufficient_evidence",
+   "answer": "This knowledge area has nothing on: product, sell, servic. Passages were retrieved that share the question's general vocabulary, but none of them mentions what was actually asked about, so any answer built from them would be about something else. Rather than return that, the system is declining and naming the gap.",
+   "produced_by": "unknown",
+   "sources": [],
+   "visibility": "public"
+  },
+  {
+   "id": "audience",
+   "question": "Which kinds of customers, trade buyers or markets does Wahaca serve?",
+   "status": "insufficient_evidence",
+   "answer": "This knowledge area has nothing on: buyer, customer, kind, trad. Passages were retrieved that share the question's general vocabulary, but none of them mentions what was actually asked about, so any answer built from them would be about something else. Rather than return that, the system is declining and naming the gap.",
+   "produced_by": "unknown",
+   "sources": [],
+   "visibility": "public"
+  },
+  {
+   "id": "contact",
+   "question": "What email address, telephone number or contact page does Wahaca publish?",
+   "status": "answered",
+   "answer": "No email address appears on any of the 12 pages read. [1] No telephone number appears on any of the 12 pages read. [1]",
+   "produced_by": "local_extractive",
+   "sources": [
+    {
+     "source_type": "self_published",
+     "title": "",
+     "uri": "https://wahaca.co.uk/",
+     "visibility": "public"
+    }
+   ],
+   "visibility": "public"
+  }
+ ],
+ "sources": {
+  "counts": {
+   "self_published": 13
+  },
+  "licences": [
+   "Publisher's own site; quoted for verification only"
+  ],
+  "retired": [],
+  "skipped": []
+ },
+ "provenance": {
+  "verifier": "sentence rule",
+  "answers": "register fields first, then retrieval and extraction"
+ }
+}

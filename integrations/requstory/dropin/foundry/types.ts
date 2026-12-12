@@ -14,7 +14,10 @@ export type SourceType =
 
 export interface ResearchRequest {
   contract: typeof CONTRACT;
-  template?: "company";
+  /** "company" (default): full public-record research. "buyer-fit": the
+   *  prospect's own site only (12 pages, commercial pages first), for a sales
+   *  agent's buyer-fit claims; no news, forum or restricted-licence feed. */
+  template?: "company" | "buyer-fit";
   params: {
     domain: string;
     /** the trading name the company confirmed when it claimed its page */
@@ -23,6 +26,8 @@ export interface ResearchRequest {
     confirmed?: string[];
     /** "register:key" matches the company said are not it */
     rejected?: string[];
+    /** buyer-fit only: add the Companies House lookup. Off by default. */
+    uk_register?: boolean | "true" | "false" | "yes" | "no" | "1" | "0" | "on" | "off";
   };
   claims: Claim[];
   /** Pages Requstory has already rendered (content a browser builds that plain
