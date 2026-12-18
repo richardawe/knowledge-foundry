@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-09-19T12:50:29+00:00",
+  "created_at": "2026-12-18T08:59:55+00:00",
   "id": "req_0fa183ef12727ac0c936",
   "knowledge_area": "kb-001-battery-failure",
-  "knowledge_version": "v0.2.0",
+  "knowledge_version": "v0.2.1",
   "max_tokens": 1200,
   "prompt_sha": "d8fe8648683f0d2dfe66fe86f657d8c84e5e30bf3b5fb5781600d2e9dd5d771e",
   "question": "What minimum gap must be maintained between rows of containers or palletised waste at a permitted waste battery facility?",
