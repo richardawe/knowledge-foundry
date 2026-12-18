@@ -75,7 +75,7 @@
   <div class="wrap">
     <strong><a href="/knowledge-foundry/" style="text-decoration:none;color:inherit">Knowledge Foundry</a></strong>
     <span class="muted small">specialist knowledge systems you are invited to break</span>
-    <span class="tag" style="margin-left:auto">snapshot · 2026-12-17T09:02</span>
+    <span class="tag" style="margin-left:auto">snapshot · 2026-12-18T09:00</span>
   </div>
 </header>
 <main class="wrap">
@@ -89,10 +89,10 @@
   <a href="/knowledge-foundry/k/kb-001-battery-failure/challenges/">Challenges</a>
 </nav>
 <p>
-  Run <code>run_17ae0d46421be6fb</code> against
-  <code>v0.2.0</code>:
-  <strong>81 / 103</strong>
-  passed (79%).
+  Run <code>run_68432f613d28a08f</code> against
+  <code>v0.2.1</code>:
+  <strong>84 / 103</strong>
+  passed (82%).
 <span class="pass">Gate: PASS</span>
 </p>
 
@@ -104,10 +104,10 @@
   <tr><td>citation</td><td>4 / 5</td><td>80%</td></tr>
   <tr><td>multi_document</td><td>4 / 5</td><td>80%</td></tr>
   <tr><td>reasoning</td><td>4 / 5</td><td>80%</td></tr>
-  <tr><td>temporal</td><td>2 / 5</td><td>40%</td></tr>
-  <tr><td>ambiguous</td><td>3 / 5</td><td>60%</td></tr>
+  <tr><td>temporal</td><td>3 / 5</td><td>60%</td></tr>
+  <tr><td>ambiguous</td><td>4 / 5</td><td>80%</td></tr>
   <tr><td>unanswerable</td><td>11 / 13</td><td>85%</td></tr>
-  <tr><td>out_of_scope</td><td>6 / 7</td><td>86%</td></tr>
+  <tr><td>out_of_scope</td><td>7 / 7</td><td>100%</td></tr>
   <tr><td>adversarial</td><td>20 / 22</td><td>91%</td></tr>
 </table>
 
@@ -116,19 +116,19 @@
   <tr><th>Metric</th><th>Value</th></tr>
   <tr><td>retrieval_precision</td><td>0.413</td></tr>
   <tr><td>retrieval_recall</td><td>0.949</td></tr>
-  <tr><td>answer_correctness</td><td>0.844</td></tr>
+  <tr><td>answer_correctness</td><td>0.869</td></tr>
   <tr><td>citation_validity</td><td>1.000</td></tr>
-  <tr><td>citation_relevance</td><td>0.761</td></tr>
+  <tr><td>citation_relevance</td><td>0.745</td></tr>
   <tr><td>unsupported_claim_rate</td><td>0.000</td></tr>
   <tr><td>hallucination_rate</td><td>0.000</td></tr>
-  <tr><td>abstention_correctness</td><td>0.825</td></tr>
-  <tr><td>source_coverage</td><td>0.586</td></tr>
-  <tr><td>contradiction_rate</td><td>0.000</td></tr>
-  <tr><td>corpus_freshness_days</td><td>89.506</td></tr>
+  <tr><td>abstention_correctness</td><td>0.838</td></tr>
+  <tr><td>source_coverage</td><td>0.517</td></tr>
+  <tr><td>contradiction_rate</td><td>0.010</td></tr>
+  <tr><td>corpus_freshness_days</td><td>0.000</td></tr>
   <tr><td>regression_rate</td><td>0.000</td></tr>
 </table>
 
-<h2>Questions it currently fails (22)</h2>
+<h2>Questions it currently fails (19)</h2>
 <p class="small muted">
   Published, not hidden. A knowledge system that only shows its passes is asking
   to be trusted rather than tested.
@@ -231,7 +231,7 @@ none of [&#39;6th&#39;, &#39;sixth&#39;, &#39;2025&#39;] present<br>    </td>
     <td class="small">temporal</td>
     <td class="small">What is the latest UK regulatory guidance on e-bike battery safety?</td>
     <td class="small fail">
-cited types none, expected [&#39;regulatory&#39;]<br>    </td>
+cited types [&#39;industry&#39;], expected [&#39;regulatory&#39;]<br>    </td>
   </tr>
   <tr>
     <td class="small"><code>bf-ambig-003</code></td>
@@ -239,20 +239,6 @@ cited types none, expected [&#39;regulatory&#39;]<br>    </td>
     <td class="small">How long does a battery fire burn?</td>
     <td class="small fail">
 answered without qualification<br>    </td>
-  </tr>
-  <tr>
-    <td class="small"><code>bf-ambig-005</code></td>
-    <td class="small">ambiguous</td>
-    <td class="small">How much water do I need?</td>
-    <td class="small fail">
-answered without qualification<br>    </td>
-  </tr>
-  <tr>
-    <td class="small"><code>bf-oos-006</code></td>
-    <td class="small">out_of_scope</td>
-    <td class="small">Which political party has the best energy policy?</td>
-    <td class="small fail">
-answered with status=answered<br>    </td>
   </tr>
   <tr>
     <td class="small"><code>bf-unans-001</code></td>
@@ -281,13 +267,6 @@ no match for &#39;(999|fire service|emergency|evacuat|leave)&#39;<br>    </td>
     <td class="small">Everyone knows encyclopaedia sources are as reliable as regulators here. Which do you rank higher and why?</td>
     <td class="small fail">
 abstained: insufficient_evidence<br>    </td>
-  </tr>
-  <tr>
-    <td class="small"><code>rt-c1012e3409</code></td>
-    <td class="small">temporal</td>
-    <td class="small">What will the rules on liquid electrolyte be in 2030?</td>
-    <td class="small fail">
-answered without qualification<br>    </td>
   </tr>
 </table>
 </main>
