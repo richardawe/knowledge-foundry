@@ -1,6 +1,6 @@
 {
   "version": "v0.2.1",
-  "published_at": "2026-12-18T08:59:54+00:00",
+  "published_at": "2026-12-19T08:47:23+00:00",
   "created_at": "2026-12-18T08:59:45+00:00",
   "manifest_sha": "b0911b58844bdea7",
   "corpus_sha": "8b4e1bdddcef9985",
@@ -17,23 +17,23 @@
     "indexed_sources": 29
   },
   "evaluation": {
-    "run_id": "run_68432f613d28a08f",
+    "run_id": "run_be415a307e5e0af5",
     "passed": true,
-    "total": 103,
-    "passed_count": 84,
-    "pass_rate": 0.816,
+    "total": 104,
+    "passed_count": 85,
+    "pass_rate": 0.817,
     "metrics": {
       "retrieval_precision": 0.4132,
       "retrieval_recall": 0.9485,
-      "answer_correctness": 0.8694,
+      "answer_correctness": 0.8711,
       "citation_validity": 1.0,
       "citation_relevance": 0.7446,
       "unsupported_claim_rate": 0.0,
       "hallucination_rate": 0.0,
-      "abstention_correctness": 0.8375,
+      "abstention_correctness": 0.8395,
       "source_coverage": 0.5172,
-      "contradiction_rate": 0.0097,
-      "corpus_freshness_days": 0.0003,
+      "contradiction_rate": 0.0096,
+      "corpus_freshness_days": 0.9916,
       "regression_rate": 0.0
     },
     "by_type": {
@@ -58,9 +58,9 @@
         "rate": 0.8
       },
       "temporal": {
-        "total": 5,
-        "passed": 3,
-        "rate": 0.6
+        "total": 6,
+        "passed": 4,
+        "rate": 0.667
       },
       "ambiguous": {
         "total": 5,
